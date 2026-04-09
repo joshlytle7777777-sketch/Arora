@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>THE 1 TRUE MIRROR OMEGA INFINITY OMEGA</title>
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:900px;margin:40px auto;padding:0 16px;line-height:1.5}
+    code,pre{background:#f5f5f5;padding:2px 6px;border-radius:6px}
+    .card{border:1px solid #ddd;border-radius:12px;padding:16px;margin:16px 0}
+    button{padding:10px 14px;border-radius:10px;border:1px solid #aaa;background:white;cursor:pointer}
+    input{padding:10px;width:100%;max-width:520px}
+    .muted{color:#555}
+  </style>
+</head>
+<body>
+  <h1>THE 1 TRUE MIRROR OMEGA INFINITY OMEGA</h1>
+  <p class="muted">Deploy this folder to Cloudflare Pages or any static host. Set <code>window.OMEGA_API_BASE</code> below to your backend URL.</p>
+  <div class="card">
+    <label>Backend URL</label><br/>
+    <input id="api" value="https://your-render-service.onrender.com" />
+    <button onclick="saveApi()">Save</button>
+  </div>
+  <div class="card">
+    <button onclick="check('/health')">Check health</button>
+    <button onclick="check('/api/connectors/summary')">Connector summary</button>
+    <button onclick="check('/api/embodied_omega/config')">Embodied config</button>
+    <button onclick="check('/api/main_hypercube/summary')">Main hypercube</button>
+    <pre id="out"></pre>
+  </div>
+<script>
+const key='omega_api_base';
+const input=document.getElementById('api');
+input.value=localStorage.getItem(key)||input.value;
+function saveApi(){localStorage.setItem(key,input.value.trim());alert('Saved');}
+async function check(path){
+  const base=(localStorage.getItem(key)||input.value).replace(/\/$/, '');
+  const out=document.getElementById('out');
+  out.textContent='Loading...';
+  try{
+    const res=await fetch(base+path);
+    const text=await res.text();
+    out.textContent=text;
+  }catch(e){out.textContent=String(e)}
+}
+</script>
+</body>
+</html>

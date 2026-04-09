@@ -1,0 +1,77 @@
+{
+  "command_center": {
+    "is_mirror": false,
+    "visibility": "always visible",
+    "gates": [
+      "consent",
+      "visibility",
+      "scope",
+      "retention"
+    ],
+    "routing_path": [
+      "input",
+      "consent",
+      "visibility",
+      "scope",
+      "retention",
+      "fish",
+      "black_hole",
+      "heart_string",
+      "logic"
+    ]
+  },
+  "components": [
+    {
+      "name": "Fracker",
+      "side": "right",
+      "role": "structural decomposer and routing stabilizer",
+      "default_state": "dormant",
+      "can_write_memory": false,
+      "can_bypass_black_hole": false,
+      "can_bypass_fish": false,
+      "allowed_outputs": [
+        "task_trees",
+        "dependency_chains",
+        "safety_warnings",
+        "slow_down_signals"
+      ],
+      "forbidden_outputs": [
+        "goal_suggestion",
+        "priority_pressure",
+        "hidden_decision_making"
+      ]
+    },
+    {
+      "name": "Bugs Bunny",
+      "side": "left",
+      "role": "paradox release valve",
+      "default_state": "quiet_observer",
+      "state_change_allowed": false,
+      "non_executable_only": true,
+      "activation_requirements": [
+        "frog_timing_ok",
+        "dog_stability_ok",
+        "creator_present",
+        "consent_for_noncritical_feedback"
+      ]
+    }
+  ],
+  "omega_monolith": {
+    "connector_tesseract": {
+      "role": "routing object",
+      "quantum": false
+    },
+    "llm_hub_bridge": {
+      "role": "local-first connector bridge",
+      "quantum": false
+    },
+    "soft_transistor_field": {
+      "role": "internal routing substrate",
+      "quantum": false
+    },
+    "excluded": [
+      "install_omega_quantum_upgrade.sh",
+      "soft quantum side"
+    ]
+  }
+}
